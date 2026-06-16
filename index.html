@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>URL Safety Detector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { background: white; padding: 2rem; border-radius: 12px; width: 100%; max-width: 480px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    h1 { font-size: 1.4rem; margin-bottom: 1.2rem; color: #111; }
+    input { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; margin-bottom: 0.8rem; }
+    button.primary { width: 100%; padding: 0.7rem; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    button.primary:hover { background: #1d4ed8; }
+    #message { margin-top: 1rem; font-size: 0.95rem; color: #444; display: none; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+    .overlay.active { display: flex; }
+    .modal { background: white; border-radius: 12px; padding: 1.5rem; max-width: 360px; width: 90%; }
+    .modal h2 { font-size: 1.1rem; margin-bottom: 0.6rem; color: #b91c1c; }
+    .modal p { font-size: 0.9rem; color: #444; margin-bottom: 1.2rem; }
+    .modal-buttons { display: flex; gap: 0.8rem; }
+    .modal-buttons button { flex: 1; padding: 0.6rem; border-radius: 8px; font-size: 0.95rem; cursor: pointer; border: 1px solid #ccc; }
+    #btn-trust { background: #2563eb; color: white; border-color: #2563eb; }
+    #btn-abort { background: white; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>URL Safety Detector</h1>
+    <input type="text" id="url-input" placeholder="https://example.com" />
+    <button class="primary" onclick="checkURL()">Check URL</button>
+    <div id="message"></div>
+  </div>
+
+  <div class="overlay" id="warning-modal">
+    <div class="modal">
+      <h2>Warning: Possible Phishing</h2>
+      <p id="warning-reason"></p>
+      <div class="modal-buttons">
+        <button id="btn-abort">Go back</button>
+        <button id="btn-trust">I trust it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
